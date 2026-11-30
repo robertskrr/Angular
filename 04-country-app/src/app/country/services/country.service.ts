@@ -18,6 +18,9 @@ export class CountryService {
   private queryCacheCountry = new Map<string, Country[]>();
   private queryCacheRegion = new Map<Region, Country[]>();
 
+  /**
+   * Búsqueda por capital
+   */
   searchByCapital(query: string): Observable<Country[]> {
     query = query.toLowerCase();
 
@@ -47,6 +50,9 @@ export class CountryService {
       );
   }
 
+  /**
+   * Búsqueda por país
+   */
   searchByCountry(query: string) {
     const url = `${API_URL}?q=${query}`;
     query = query.toLowerCase();
@@ -78,6 +84,9 @@ export class CountryService {
       );
   }
 
+  /**
+   * Búsqueda por code
+   */
   searchCountryByAlphaCode(code: string) {
     const url = `${API_URL}/codes.alpha_2/${code}`;
 
@@ -101,6 +110,9 @@ export class CountryService {
       );
   }
 
+  /**
+   * Búsqueda por región
+   */
   searchByRegion(region: Region) {
     const url = `${API_URL}/region/${region}`;
 
