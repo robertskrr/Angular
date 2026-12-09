@@ -6,13 +6,25 @@
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
   <app-card title="i18nSelectPipe">
     <p>
-      Saludos {{ client().name }}, es un placer {{
-        client().gender | i18nSelect: invitationMap
-      }}
+      Saludos {{ client().name }}, es un placer
+      {{ client().gender | i18nSelect: invitationMap }}
       a nuestro evento
     </p>
     <button (click)="changeClient()" class="btn btn-primary">
       Cambiar cliente
+    </button>
+  </app-card>
+
+  <app-card title="i18nSelectPlural">
+    <p>
+      Actualmente {{ clients().length | i18nPlural: clientsMap() }}
+    </p>
+    <button
+      [disabled]="clients().length == 0"
+      (click)="deleteClient()"
+      class="btn btn-primary"
+    >
+      Borrar cliente
     </button>
   </app-card>
 </div>
