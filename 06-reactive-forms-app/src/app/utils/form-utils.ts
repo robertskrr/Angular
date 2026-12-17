@@ -32,6 +32,8 @@ export class FormUtils {
           return 'El correo electrónico no es válido';
         case 'emailTaken':
           return 'El correo electrónico ya está siendo usado por otro usuario';
+        case 'notStrider':
+          return 'El username no puede ser Strider';
         case 'pattern':
           if (errors['pattern'].requiredPattern == FormUtils.emailPattern) {
             return 'El valor ingresado no luce como correo electrónico';
@@ -103,6 +105,17 @@ export class FormUtils {
       };
     }
 
+    return null;
+  }
+
+  static notStrider(control: AbstractControl): ValidationErrors | null {
+    const value = String(control.value ?? '').toLowerCase();
+
+    if (value == 'strider') {
+      return {
+        notStrider: true,
+      };
+    }
     return null;
   }
 }
