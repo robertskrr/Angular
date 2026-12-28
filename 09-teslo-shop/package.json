@@ -21,6 +21,7 @@
     "daisyui": "^5.8.3",
     "postcss": "^8.5.35",
     "rxjs": "~7.8.0",
+    "swiper": "^14.5.0",
     "tailwindcss": "^4.3.5",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
