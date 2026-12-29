@@ -1,0 +1,73 @@
+<form
+  class="flex flex-col gap-3 w-full max-w-sm"
+  [formGroup]="loginForm"
+  (ngSubmit)="onSubmit()"
+>
+  <!-- Email -->
+  <label class="input flex items-center gap-2 w-full">
+    <svg
+      class="h-4 w-4 opacity-70 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+    <input
+      type="email"
+      class="grow"
+      placeholder="Correo electrónico"
+      formControlName="email"
+    />
+  </label>
+
+  <!-- Contraseña -->
+  <label class="input flex items-center gap-2 w-full">
+    <svg
+      class="h-4 w-4 opacity-70 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <circle cx="7.5" cy="15.5" r="5.5" />
+      <path d="m21 2-9.6 9.6" />
+      <path d="m15.5 7.5 3 3L22 7l-3-3" />
+    </svg>
+    <input
+      type="password"
+      class="grow"
+      placeholder="Contraseña"
+      formControlName="password"
+    />
+  </label>
+
+  <button type="submit" class="btn btn-secondary">Login</button>
+
+
+  <p class="text-slate-700">
+    ¿No tienes cuenta?
+    <a routerLink="/auth/register" class="text-secondary">Crea una aquí</a>
+  </p>
+</form>
+
+@if (hasError()) {
+  <div role="alert" class="alert alert-error animate-premium-in fixed bottom-1.5 right-1.5 w-52">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-6 w-6 shrink-0 stroke-current"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+      />
+    </svg>
+    <span>Por favor revise la información ingresada</span>
+  </div>
+}
